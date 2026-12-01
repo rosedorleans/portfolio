@@ -1,54 +1,54 @@
 {
-  "generatedAt": "2026-11-30T11:39:32.699Z",
+  "generatedAt": "2026-12-01T02:10:53.879Z",
   "source": "returnyoutubedislikeapi.com",
   "videos": {
     "Kg--E0-0p6w": {
       "projectId": "bridgerton",
       "title": "L'histoire de Bridgerton",
-      "viewCount": "1172121",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "1174530",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "fNx3EiwwY14": {
       "projectId": "breaking-bad",
       "title": "Le génie de Breaking Bad",
-      "viewCount": "2041777",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "2043337",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "IlTuUsHBvnU": {
       "projectId": "zendaya",
       "title": "L'histoire de Zendaya",
-      "viewCount": "1014943",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "1015453",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "CyWgF1Die0s": {
       "projectId": "DC",
       "title": "L'histoire de DC",
-      "viewCount": "715597",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "716103",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "DtUcKxW8Ec8": {
       "projectId": "Christopher Nolan",
       "title": "Christopher Nolan",
-      "viewCount": "1095437",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "1096559",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "XalUTIsOf-g": {
       "projectId": "Les détails cachés de Game of Thrones",
       "title": "Les détails cachés de Game of Thrones",
-      "viewCount": "1585784",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "1587899",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "Mea4zmsW7wQ": {
       "projectId": "Fairouz",
       "title": "Fairouz",
-      "viewCount": "154709",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "154747",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     },
     "aV_EbGzMhig": {
       "projectId": "Les affiches de films vous manipulent",
       "title": "Les affiches de films vous manipulent",
-      "viewCount": "1248479",
-      "updatedAt": "2026-11-30T11:39:32.699Z"
+      "viewCount": "1249293",
+      "updatedAt": "2026-12-01T02:10:53.879Z"
     }
   }
 }
