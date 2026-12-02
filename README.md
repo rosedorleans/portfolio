@@ -4,6 +4,8 @@
 
 Ajouter le projet dans `data/portfolio.json`, placer son image dans `assets/images/`, puis publier les modifications comme d'habitude. Le champ `url` suffit pour identifier une vidéo YouTube ou un jeu Steam : aucun compteur ni identifiant supplémentaire à saisir.
 
+Pour une vidéo YouTube, renseigner également `youtubeChannelName` (par exemple `"Sofyan"`) pour afficher le nom de la chaîne avec l’icône YouTube rouge sous la miniature. Sans ce champ, le nom reste masqué.
+
 - Les statistiques sont récupérées automatiquement pendant chaque déploiement Netlify.
 - Le navigateur affiche les derniers chiffres enregistrés, puis récupère les chiffres récents via les fonctions Netlify. Cela inclut les nouveaux projets absents des fichiers de statistiques.
 - Le workflow GitHub Actions actualise également les fichiers `data/youtube-views.json` et `data/steam-reviews.json` à chaque modification des projets sur `main` et toutes les heures (selon les délais de GitHub). Le site peut lire ces fichiers directement depuis GitHub, sans attendre un nouveau déploiement.

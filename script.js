@@ -338,6 +338,13 @@ function updateProjectStats(container, link) {
   const visualStack = container.closest(".visual-stack");
   const researchTag = visualStack?.querySelector("[data-project-research-tag]");
 
+  const youtubeChannel = visualStack?.querySelector("[data-project-youtube-channel]");
+  if (youtubeChannel) {
+    const channelName = videoId ? link?.dataset.youtubeChannelName || "" : "";
+    youtubeChannel.querySelector("[data-project-youtube-channel-name]").textContent = channelName;
+    youtubeChannel.hidden = !channelName;
+  }
+
   if (researchTag) {
     const isWriting = link?.dataset.category === "writing";
     const tagKey = link?.dataset.researchOnly === "true" ? "researchOnlyTag" : "writingResearchTag";
@@ -615,6 +622,7 @@ function createProjectElement(project, isNewestProject = false) {
   element.dataset.altFr = project.altFr || `Visuel du projet ${project.titleFr}`;
   element.dataset.altEn = project.altEn || `Visual for ${project.titleEn || project.titleFr}`;
   element.dataset.youtubeVideoId = youtubeVideoId;
+  element.dataset.youtubeChannelName = project.youtubeChannelName || "";
   element.dataset.category = project.category;
   element.dataset.researchOnly = String(project.researchOnly === true);
   element.dataset.steamReviewCount = project.steamReviewCount ?? "";

@@ -70,6 +70,7 @@
       altFr: String(project.altFr || `Visuel du projet ${titleFr}`).trim(),
       altEn: String(project.altEn || `Visual for ${titleEn}`).trim(),
       youtubeVideoId: getYouTubeVideoId(project.url),
+      youtubeChannelName: String(project.youtubeChannelName || "").trim(),
       steamAppId,
       researchOnly: project.researchOnly === true,
       steamReviewCount: Number.isSafeInteger(steamReviewCount) && steamReviewCount >= 0 ? steamReviewCount : null,
