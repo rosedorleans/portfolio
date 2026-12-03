@@ -1,66 +1,66 @@
 {
-  "generatedAt": "2026-12-02T16:09:40.543Z",
+  "generatedAt": "2026-12-03T18:13:00.458Z",
   "source": "returnyoutubedislikeapi.com",
   "videos": {
     "Kg--E0-0p6w": {
       "projectId": "bridgerton",
       "title": "L'histoire de Bridgerton",
-      "viewCount": "1177794",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "1179471",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "fNx3EiwwY14": {
       "projectId": "breaking-bad",
       "title": "Le génie de Breaking Bad",
-      "viewCount": "2046121",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "2048415",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "IlTuUsHBvnU": {
       "projectId": "zendaya",
       "title": "L'histoire de Zendaya",
-      "viewCount": "1016614",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "1016942",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "CyWgF1Die0s": {
       "projectId": "DC",
       "title": "L'histoire de DC",
-      "viewCount": "717044",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "717737",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "DtUcKxW8Ec8": {
       "projectId": "Christopher Nolan",
       "title": "Christopher Nolan",
-      "viewCount": "1098104",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "1098590",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "XalUTIsOf-g": {
       "projectId": "Les détails cachés de Game of Thrones",
       "title": "Les détails cachés de Game of Thrones",
-      "viewCount": "1597296",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "1602813",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "Mea4zmsW7wQ": {
       "projectId": "Fairouz",
       "title": "Fairouz",
-      "viewCount": "154811",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "154817",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "aV_EbGzMhig": {
       "projectId": "Les affiches de films vous manipulent",
       "title": "Les affiches de films vous manipulent",
-      "viewCount": "1250726",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "1251594",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "rgGelDw8REw": {
       "projectId": "Comment Depardieu est devenu un monstre ?",
       "title": "Comment Depardieu est devenu un monstre ?",
-      "viewCount": "598716",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "600944",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     },
     "Lk2_0zeLbnM": {
       "projectId": "The Bear",
       "title": "The Bear",
-      "viewCount": "53062",
-      "updatedAt": "2026-12-02T16:09:40.543Z"
+      "viewCount": "95482",
+      "updatedAt": "2026-12-03T18:13:00.458Z"
     }
   }
 }
