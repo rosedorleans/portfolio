@@ -1,6 +1,11 @@
 [build]
-  command = "node scripts/update-youtube-views.mjs && node scripts/update-steam-reviews.mjs"
-  publish = "."
+  command = "node scripts/update-youtube-views.mjs && node scripts/update-steam-reviews.mjs && node scripts/prepare-publish.mjs"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/visites"
+  status = 302

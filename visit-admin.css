@@ -1,0 +1,57 @@
+.journal {
+  width: min(54rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vw, 6rem) 0;
+}
+
+.journal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.journal h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  text-transform: none;
+}
+
+.journal a, .journal button {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper-raised);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.journal :is(a, button):is(:hover, :focus-visible) { background: var(--mint); }
+.journal p { color: var(--ink-soft); line-height: 1.5; }
+
+.journal-preference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.journal-scroll, .journal-empty {
+  overflow-x: auto;
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper-raised);
+}
+
+.journal-empty { padding: 1.5rem; }
+.journal table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.journal th, .journal td { padding: 0.85rem clamp(0.65rem, 2vw, 1.4rem); }
+.journal th { background: var(--mint); font-weight: 700; }
+.journal tr + tr td { border-top: 1px solid var(--line); }

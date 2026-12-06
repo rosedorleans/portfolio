@@ -1,5 +1,17 @@
 # Portfolio
 
+## Consulter les visites
+
+Dans les variables d’environnement du projet Netlify, saisir `VISITS_ADMIN_PASSWORD` dans **Key** et un mot de passe long et unique dans **Value**. Avec le forfait gratuit, laisser **All scopes** sélectionné. Si Netlify affiche un champ par contexte, saisir le mot de passe dans **Production**. Cliquer sur **Create variable**, puis déployer la version du portfolio qui contient le backoffice. Ouvrir ensuite `/admin/visites` sur le domaine du portfolio et se connecter avec l’identifiant `admin` et ce mot de passe.
+
+Le journal privé présente les 100 dernières ouvertures de l’accueil, dans l’ordre chronologique inverse. Chaque ligne indique la date et l’heure à la minute (heure de Paris), le pays estimé et la provenance générale. Un rechargement compte comme une nouvelle ouverture. La collecte commence au déploiement.
+
+Pour ignorer ses propres visites, ouvrir `/admin/visites` sur le domaine utilisé pour consulter le portfolio et cliquer sur **Exclure ce navigateur**. Le réglage s’applique aux prochaines ouvertures depuis ce profil de navigateur et peut être annulé avec **Réinclure ce navigateur**. Un cookie de préférence garde ce choix pendant un an, sauf effacement des cookies. Répéter l’opération pour chaque navigateur ou profil utilisé.
+
+La mesure se fait côté serveur dans une Netlify Edge Function. Le journal ne contient ni nom, ni IP, ni identifiant visiteur, ni URL de provenance complète. Aucun cookie de suivi n’est déposé. Les requêtes de préchargement, les robots reconnus et les requêtes portant le signal Do Not Track ou Global Privacy Control sont ignorés.
+
+En production, Netlify Blobs conserve le journal entre les déploiements. Les aperçus disposent de leur propre journal. Pour essayer le parcours en local, installer les dépendances avec `npm ci`, préparer les fichiers avec `node scripts/prepare-publish.mjs`, définir `VISITS_ADMIN_PASSWORD` dans l’environnement puis lancer `netlify dev`. Visiter l’accueil, puis ouvrir `/admin/visites`.
+
 ## Ajouter un projet
 
 Ajouter le projet dans `data/portfolio.json`, placer son image dans `assets/images/`, puis publier les modifications comme d'habitude. Le champ `url` suffit pour identifier une vidéo YouTube ou un jeu Steam : aucun compteur ni identifiant supplémentaire à saisir.
@@ -21,7 +33,8 @@ L'automatisation côté serveur nécessite un déploiement Netlify du dépôt av
 Avec Node.js 20 ou plus récent :
 
 ```sh
-node --test tests/project-statistics.test.mjs
+npm ci
+node --test
 node scripts/update-youtube-views.mjs
 node scripts/update-steam-reviews.mjs
 ```

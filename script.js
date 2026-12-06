@@ -57,7 +57,7 @@ const translations = {
     writingNumber: "01",
     writingTitle: "Écriture - Recherches",
     writingBody:
-      "Autrice de script, passionnée par le cinéma et la pop culture. Mes 3 années d'études de lettres m'ont appris à rechercher, analyser, rédiger et comprendre les codes de l'écriture narrative.",
+      "Autrice de script, passionnée par la pop culture, le cinéma, la musique et les jeux vidéos. Je peux rechercher, analyser, rédiger, et assurer le suivi de la production d'une vidéo narrative.",
     writingVisualLabel: "Visuel du projet d'écriture sélectionné",
     writingProjectsLabel: "Projets d'écriture",
     youtubeViewsSingular: "vue",
@@ -111,7 +111,7 @@ const translations = {
     writingNumber: "01",
     writingTitle: "Writing - Research",
     writingBody:
-      "Ghost writer with a love for cinema and pop culture. Three years of literature studies taught me how to research, write, analyze, synthesize, and understand the codes of narrative writing.",
+      "Ghost writer with a love for pop culture, cinema, music and video games. I can research, analyze, write, and oversee the production of a narrative video.",
     writingVisualLabel: "Selected writing project visual",
     writingProjectsLabel: "Writing projects",
     youtubeViewsSingular: "view",

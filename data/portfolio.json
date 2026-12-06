@@ -13,8 +13,8 @@
       "visible": true
     },
     {
-      "id": "deug-llce",
-      "titleFr": "LLCE Anglais",
+      "id": "licence-llce",
+      "titleFr": "Licence LLCE Anglais",
       "titleEn": "English Litt Degree",
       "sectorFr": "Lettres et Langues étrangères",
       "sectorEn": "Litt & Foreign languages",
@@ -53,16 +53,16 @@
     {
       "id": "bridgerton",
       "category": "writing",
-      "titleFr": "L'histoire de Bridgerton",
+      "titleFr": "Les Chroniques de Bridgerton",
       "researchOnly": false,
-      "titleEn": "Bridgerton's Story",
+      "titleEn": "Bridgerton's story",
       "date": "2026-03-01",
       "url": "https://youtu.be/Kg--E0-0p6w",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-bridgerton.jpg",
-      "altFr": "Visuel du projet L'histoire de Bridgerton",
+      "altFr": "Visuel du projet Les Chroniques de Bridgerton",
       "altEn": "Visual for Bridgerton's Story",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "visible": true
     },
     {
       "id": "breaking-bad",
@@ -72,11 +72,11 @@
       "titleEn": "The Genius of Breaking Bad",
       "date": "2026-03-22",
       "url": "https://youtu.be/fNx3EiwwY14",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-breaking-bad.jpg",
       "altFr": "Visuel du projet Le génie de Breaking Bad",
       "altEn": "Visual for The Genius of Breaking Bad",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "visible": true
     },
     {
       "id": "leafy-corner",
@@ -95,14 +95,14 @@
       "category": "writing",
       "titleFr": "L'histoire de Zendaya",
       "researchOnly": false,
-      "titleEn": "Zendaya's Story",
+      "titleEn": "Zendaya's story",
       "date": "2026-04-19",
       "url": "https://youtu.be/IlTuUsHBvnU",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-zendaya.jpg",
       "altFr": "Visuel du projet L'histoire de Zendaya",
-      "altEn": "Visual for Zendaya's Story",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "altEn": "Visual for Zendaya's story",
+      "visible": true
     },
     {
       "id": "Crown Siege",
@@ -155,30 +155,30 @@
     {
       "id": "DC",
       "category": "writing",
-      "titleFr": "L'histoire de DC",
+      "titleFr": "L'histoire de DC Comics",
       "researchOnly": false,
-      "titleEn": "DC's Story",
+      "titleEn": "DC Comic's story",
       "date": "2026-06-28",
       "url": "https://youtu.be/CyWgF1Die0s",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-dc-comics.jpg",
-      "altFr": "Visuel du projet L'histoire de DC",
-      "altEn": "Visual for DC's Story",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "altFr": "Visuel du projet L'histoire de DC Comics",
+      "altEn": "Visual for DC Comic's story",
+      "visible": true
     },
     {
       "id": "Christopher Nolan",
       "category": "writing",
       "titleFr": "Christopher Nolan",
       "researchOnly": false,
-      "titleEn": "Christopher Nolan",
+      "titleEn": "Christopher Nolan's story",
       "date": "2026-07-21",
       "url": "https://youtu.be/DtUcKxW8Ec8",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-christopher-nolan.jpg",
       "altFr": "Visuel du projet Christopher Nolan",
-      "altEn": "Visual for Christopher Nolan",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "altEn": "Visual for Christopher Nolan's story",
+      "visible": true
     },
     {
       "id": "Les détails cachés de Game of Thrones",
@@ -188,11 +188,11 @@
       "titleEn": "Game of Thrones hidden secrets",
       "date": "2026-08-16",
       "url": "https://youtu.be/XalUTIsOf-g",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-game-of-thrones.jpg",
       "altFr": "Visuel du projet Les détails cachés de Game of Thrones",
       "altEn": "Visual for Game of Thrones hidden secrets",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "visible": true
     },
     {
       "id": "Fairouz",
@@ -202,11 +202,11 @@
       "titleEn": "Fairouz",
       "date": "2026-09-17",
       "url": "https://youtu.be/Mea4zmsW7wQ",
+      "youtubeChannelName": "Alexishdd",
       "image": "assets/images/ecriture-fairouz.jpg",
       "altFr": "Visuel du projet Fairouz",
       "altEn": "Visual for Fairouz",
-      "visible": true,
-      "youtubeChannelName": "Alexishdd"
+      "visible": true
     },
     {
       "id": "Les affiches de films vous manipulent",
@@ -216,11 +216,11 @@
       "titleEn": "Movie posters manipulate you",
       "date": "2026-09-20",
       "url": "https://youtu.be/aV_EbGzMhig",
+      "youtubeChannelName": "Sofyan",
       "image": "assets/images/ecriture-affiches.jpg",
       "altFr": "Visuel du projet Les affiches de films vous manipulent",
-      "altEn": "Visual for Les affiches de films vous manipulent",
-      "visible": true,
-      "youtubeChannelName": "Sofyan"
+      "altEn": "Visual for Movie posters manipulate you",
+      "visible": true
     },
     {
       "id": "Comment Depardieu est devenu un monstre ?",
@@ -237,6 +237,30 @@
       "visible": true
     },
     {
+      "id": "A Game About Opening A Chest",
+      "category": "translation",
+      "titleFr": "A Game About Opening A Chest",
+      "titleEn": "A Game About Opening A Chest",
+      "date": "2026-10-16",
+      "url": "https://store.steampowered.com/app/4088850/A_Game_About_Opening_A_Chest/",
+      "image": "assets/images/trad-AGAOAC.jpg",
+      "altFr": "Visuel du projet A Game About Opening A Chest",
+      "altEn": "Visual for A Game About Opening A Chest",
+      "visible": true
+    },
+    {
+      "id": "Will O Wing",
+      "category": "translation",
+      "titleFr": "Will O Wing",
+      "titleEn": "Will O Wing",
+      "date": "2026-11-01",
+      "url": "https://store.steampowered.com/app/4342200/Will_O_Wing/",
+      "image": "assets/images/trad-Will-O-Wing.jpg",
+      "altFr": "Visuel du projet Will O Wing",
+      "altEn": "Visual for Will O Wing",
+      "visible": true
+    },
+    {
       "id": "The Bear",
       "category": "writing",
       "titleFr": "The Bear",
@@ -248,6 +272,20 @@
       "image": "assets/images/ecriture-the-bear.jpg",
       "altFr": "Visuel du projet The Bear",
       "altEn": "Visual for The Bear",
+      "visible": true
+    },
+    {
+      "id": "Denis Villeneuve",
+      "category": "writing",
+      "titleFr": "Denis Villeneuve",
+      "researchOnly": false,
+      "titleEn": "Denis Villeneuve's story",
+      "date": "2026-12-06",
+      "url": "https://youtu.be/Q1s6hE7Ncew",
+      "youtubeChannelName": "Sofyan",
+      "image": "assets/images/ecriture-denis-villeneuve.jpg",
+      "altFr": "Visuel du projet Denis Villeneuve",
+      "altEn": "Visual for Denis Villeneuve's story",
       "visible": true
     }
   ]
