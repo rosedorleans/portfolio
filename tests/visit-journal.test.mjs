@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { setEnvironmentContext } from "@netlify/blobs";
 import { BlobsServer } from "@netlify/blobs/server";
-import { openVisitStore, readVisits, recordVisit, visitLimit } from "../lib/visit-journal.mjs";
+import { getVisitMonth, listVisitMonths, openVisitStore, readVisits, recordVisit } from "../lib/visit-journal.mjs";
 import handleVisit from "../netlify/edge-functions/record-visit.js";
 import visitAdmin from "../netlify/functions/visit-admin.mjs";
 
@@ -29,7 +29,7 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     next: async () => page, waitUntil: (promise) => pendingWrites.push(promise),
   };
   const adminURL = "https://portfolio.example/admin/visites";
-  const adminRequest = () => new Request(adminURL, {
+  const adminRequest = (month) => new Request(month ? `${adminURL}?month=${encodeURIComponent(month)}` : adminURL, {
     headers: { authorization: "Basic " + Buffer.from("admin:" + token).toString("base64") },
   });
   delete process.env.VISITS_ADMIN_PASSWORD;
@@ -107,42 +107,103 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.equal(enabled.status, 303);
     assert.ok(enabled.headers.get("set-cookie").startsWith(cookie.split("=")[0] + "=; Max-Age=0;"));
   });
-  await t.test("legacy US entries are hidden and cleared on the next retained visit", async () => {
+  await t.test("legacy visits remain in their month without duplicating or including US entries", async () => {
     const store = openVisitStore(context);
-    const retained = await readVisits(store);
-    const usVisit = { minute: Math.floor(Date.now() / 60000), country: "US", source: "Excluded US source" };
-    await store.setJSON("recent", [usVisit]);
-    assert.deepEqual(await readVisits(store), []);
-    assert.match(await (await visitAdmin(adminRequest(), context)).text(), /Aucune visite/);
-
-    await store.setJSON("recent", [usVisit, ...retained]);
-    assert.deepEqual(await readVisits(store), retained);
-    const filteredHTML = await (await visitAdmin(adminRequest(), context)).text();
+    const minute = Date.parse("2020-01-15T12:00:00Z") / 60000;
+    const usVisit = { minute: Date.parse("2019-12-15T12:00:00Z") / 60000, country: "US", source: "Excluded US source" };
+    const frenchVisit = { minute, country: "FR", source: "Legacy visit" };
+    const unknownVisit = { minute: minute + 1, country: null, source: "Legacy unknown" };
+    const legacy = [usVisit, unknownVisit, frenchVisit, frenchVisit];
+    await store.setJSON("recent", legacy);
+    assert.deepEqual(await readVisits(store, "2020-01"), [unknownVisit, frenchVisit, frenchVisit]);
+    assert.deepEqual(await readVisits(store, "2019-12"), []);
+    assert.ok((await listVisitMonths(store)).includes("2020-01"));
+    assert.ok(!(await listVisitMonths(store)).includes("2019-12"));
+    const filteredHTML = await (await visitAdmin(adminRequest("2020-01"), context)).text();
     assert.match(filteredHTML, /France/);
+    assert.match(filteredHTML, /Inconnu/);
+    assert.match(filteredHTML, /3 visites/);
     assert.doesNotMatch(filteredHTML, /Excluded US source|<td>États-Unis<\/td>/);
 
     await recordVisit(store, usVisit);
-    assert.deepEqual(await store.get("recent", { type: "json" }), [usVisit, ...retained]);
+    assert.equal(await store.get("months/2019-12", { type: "json" }), null);
+    const newVisit = { ...frenchVisit, minute: minute + 2 };
+    await recordVisit(store, newVisit);
+    assert.deepEqual(await readVisits(store, "2020-01"), [newVisit, unknownVisit, frenchVisit, frenchVisit]);
+    assert.deepEqual(await store.get("recent", { type: "json" }), legacy);
+    const retained = await readVisits(store);
     assert.equal(await handleVisit(new Request(publicURL), { ...context, geo: undefined }), page);
     await pendingWrites.pop();
-    const stored = await store.get("recent", { type: "json" });
+    const stored = await readVisits(store);
     assert.equal(stored.length, retained.length + 1);
     assert.ok(stored.every(({ country }) => country !== "US"));
     assert.ok(stored.some(({ country }) => country === null));
-    assert.ok(retained.every((entry) => stored.some((visit) => JSON.stringify(visit) === JSON.stringify(entry))));
-    assert.match(await (await visitAdmin(adminRequest(), context)).text(), /Inconnu/);
+  });
+  await t.test("monthly pages navigate Paris months and preserve selection on refresh and preferences", async () => {
+    const store = openVisitStore(context);
+    for (const [timestamp, source] of [
+      ["2021-12-31T22:59:00Z", "December visit"],
+      ["2021-12-31T23:00:00Z", "January visit"],
+      ["2022-02-28T23:00:00Z", "March visit"],
+    ]) {
+      await recordVisit(store, { minute: Date.parse(timestamp) / 60000, country: "FR", source });
+    }
+    assert.equal((await readVisits(store, "2021-12"))[0].source, "December visit");
+    assert.equal((await readVisits(store, "2022-01"))[0].source, "January visit");
+    const january = await visitAdmin(adminRequest("2022-01"), context);
+    assert.equal(january.status, 200);
+    const januaryHTML = await january.text();
+    assert.match(januaryHTML, /January visit/);
+    assert.doesNotMatch(januaryHTML, /December visit|March visit|Legacy visit/);
+    assert.match(januaryHTML, /1 visite<\/strong> en janvier 2022/);
+    assert.match(januaryHTML, /value="2022-01" selected/);
+    assert.match(januaryHTML, /href="\/admin\/visites\?month=2021-12" rel="prev"/);
+    assert.match(januaryHTML, /href="\/admin\/visites\?month=2022-03" rel="next"/);
+    assert.match(januaryHTML, /href="\/admin\/visites\?month=2022-01">Actualiser/);
+    assert.match(januaryHTML, /action="\/admin\/visites\?month=2022-01" method="post"/);
+    const preference = new Request(adminRequest("2022-01"), { method: "POST", body: "preference=exclude" });
+    preference.headers.set("origin", new URL(adminURL).origin);
+    const changed = await visitAdmin(preference, context);
+    assert.equal(changed.status, 303);
+    assert.equal(changed.headers.get("location"), "/admin/visites?month=2022-01");
+
+    const oldestHTML = await (await visitAdmin(adminRequest("2020-01"), context)).text();
+    assert.doesNotMatch(oldestHTML, /rel="prev"/);
+    assert.match(oldestHTML, /disabled>← Mois précédent/);
+    for (const month of [undefined, "2022-13", "2022-02", '<script>alert(1)</script>']) {
+      const current = await visitAdmin(adminRequest(month), context);
+      assert.equal(current.status, 200);
+      const currentHTML = await current.text();
+      assert.ok(currentHTML.includes(`value="${getVisitMonth()}" selected`));
+      assert.doesNotMatch(currentHTML, /rel="next"|<script>/);
+    }
   });
   const preview = await visitAdmin(adminRequest(), { deploy: { context: "deploy-preview" } });
   assert.equal(preview.status, 200);
   assert.match(await preview.text(), /Aucune visite/);
 });
 
-test("a conflicting write is retried and the journal keeps only the latest openings", async () => {
+test("Paris month boundaries account for winter and summer time", () => {
+  for (const [timestamp, month] of [
+    ["2026-12-31T22:59:00Z", "2026-12"],
+    ["2026-12-31T23:00:00Z", "2027-01"],
+    ["2026-06-30T21:59:00Z", "2026-06"],
+    ["2026-06-30T22:00:00Z", "2026-07"],
+  ]) {
+    assert.equal(getVisitMonth(Date.parse(timestamp) / 60000), month);
+  }
+});
+
+test("conflicting writes are retried and monthly archives retain more than 100 visits", async () => {
   let etag = 1;
-  let data = Array.from({ length: visitLimit }, (_, minute) => ({ minute, source: "Portfolio", country: null }));
-  data.push({ minute: 9999, source: "Portfolio", country: "US" });
+  const start = Date.parse("2026-01-15T12:00:00Z") / 60000;
+  let data = Array.from({ length: 120 }, (_, index) => ({ minute: start + index, source: "Portfolio", country: null }));
+  data.push({ minute: start + 9999, source: "Portfolio", country: "US" });
   const store = {
-    async getWithMetadata() { return { data, etag: String(etag) }; },
+    async getWithMetadata(key) {
+      assert.equal(key, "months/2026-01");
+      return { data, etag: String(etag) };
+    },
     async setJSON(key, next, condition) {
       if (condition.onlyIfMatch !== String(etag)) return { modified: false };
       etag++;
@@ -150,7 +211,7 @@ test("a conflicting write is retried and the journal keeps only the latest openi
       return { modified: true };
     },
   };
-  await Promise.all([100, 101].map((minute) => recordVisit(store, { minute, source: "Portfolio", country: null })));
+  await Promise.all([120, 121].map((offset) => recordVisit(store, { minute: start + offset, source: "Portfolio", country: null })));
   assert.equal(etag, 3);
-  assert.deepEqual(data.map((visit) => visit.minute), Array.from({ length: visitLimit }, (_, index) => 101 - index));
+  assert.deepEqual(data.map((visit) => visit.minute), Array.from({ length: 122 }, (_, index) => start + 121 - index));
 });

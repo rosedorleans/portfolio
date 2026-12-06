@@ -4,9 +4,11 @@
 
 Dans les variables d’environnement du projet Netlify, saisir `VISITS_ADMIN_PASSWORD` dans **Key** et un mot de passe long et unique dans **Value**. Avec le forfait gratuit, laisser **All scopes** sélectionné. Si Netlify affiche un champ par contexte, saisir le mot de passe dans **Production**. Cliquer sur **Create variable**, puis déployer la version du portfolio qui contient le backoffice. Ouvrir ensuite `/admin/visites` sur le domaine du portfolio et se connecter avec l’identifiant `admin` et ce mot de passe.
 
-Le journal privé présente les 100 dernières ouvertures de l’accueil, dans l’ordre chronologique inverse. Chaque ligne indique la date et l’heure à la minute (heure de Paris), le pays estimé et la provenance générale. Un rechargement compte comme une nouvelle ouverture. La collecte commence au déploiement.
+Le journal privé présente les ouvertures de l’accueil mois par mois, dans l’ordre chronologique inverse. Il s’ouvre sur le mois en cours. Les boutons **Mois précédent** et **Mois suivant** parcourent les mois disponibles ; le sélecteur permet d’accéder directement à un mois avec **Afficher**. Le nombre de visites du mois est affiché. Chaque ligne indique la date et l’heure à la minute (heure de Paris), le pays estimé et la provenance générale. Un rechargement compte comme une nouvelle ouverture.
 
-Les visites géolocalisées aux États-Unis sont exclues de l’enregistrement. Les anciennes entrées de ce pays sont masquées dès la lecture et retirées du stockage lors de la prochaine visite conservée. Les visites des autres pays et celles dont le pays est inconnu restent visibles.
+Les nouvelles visites sont conservées dans des archives mensuelles, sans la limite globale de 100 entrées. Le changement de mois suit le fuseau Europe/Paris. Les entrées encore présentes dans l’ancien journal restent consultables dans leur mois ; les visites déjà supprimées par l’ancienne limite ne peuvent pas être récupérées. Actualiser la page ou changer l’exclusion du navigateur conserve le mois consulté.
+
+Les visites géolocalisées aux États-Unis sont exclues de l’enregistrement. Les anciennes entrées de ce pays sont masquées dès la lecture. Les visites des autres pays et celles dont le pays est inconnu restent visibles.
 
 Pour ignorer ses propres visites, ouvrir `/admin/visites` sur le domaine utilisé pour consulter le portfolio et cliquer sur **Exclure ce navigateur**. Le réglage s’applique aux prochaines ouvertures depuis ce profil de navigateur et peut être annulé avec **Réinclure ce navigateur**. Un cookie de préférence garde ce choix pendant un an, sauf effacement des cookies. Répéter l’opération pour chaque navigateur ou profil utilisé.
 

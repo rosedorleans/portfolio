@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { exclusionCookie, isBrowserExcluded, openVisitStore, readVisits, visitLimit } from "../../lib/visit-journal.mjs";
+import { exclusionCookie, getVisitMonth, isBrowserExcluded, isVisitMonth, listVisitMonths, openVisitStore, readVisits } from "../../lib/visit-journal.mjs";
 
 const countryNames = new Intl.DisplayNames("fr", { type: "region" });
 const visitDate = new Intl.DateTimeFormat("fr-FR", {
@@ -8,6 +8,17 @@ const visitDate = new Intl.DateTimeFormat("fr-FR", {
 const visitTime = new Intl.DateTimeFormat("fr-FR", {
   hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris",
 });
+const monthName = new Intl.DateTimeFormat("fr-FR", {
+  month: "long", year: "numeric", timeZone: "Europe/Paris",
+});
+
+function monthLabel(month) {
+  return monthName.format(new Date(`${month}-15T12:00:00Z`));
+}
+
+function monthURL(month) {
+  return `/admin/visites?month=${month}`;
+}
 
 function reply(body, status, headers = {}) {
   return new Response(body, { status, headers: {
@@ -31,7 +42,12 @@ function escapeText(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-function renderJournal(visits, excluded) {
+function renderJournal(visits, excluded, month, months) {
+  const index = months.indexOf(month);
+  const previous = months[index + 1];
+  const next = months[index - 1];
+  const pageURL = monthURL(month);
+  const options = months.map((value) => `<option value="${value}"${value === month ? " selected" : ""}>${monthLabel(value)}</option>`).join("");
   const rows = visits.map(({ minute, country, source }) => {
     const timestamp = minute * 60000;
     const countryName = country ? countryNames.of(country) : "Inconnu";
@@ -50,15 +66,24 @@ function renderJournal(visits, excluded) {
   <body>
     <main class="journal">
       <p class="eyebrow">Rose Dorléans / Backoffice</p>
-      <header><h1>Journal des visites</h1><a href="/admin/visites">Actualiser</a></header>
-      <form class="journal-preference" action="/admin/visites" method="post">
+      <header><h1>Journal des visites</h1><a href="${pageURL}">Actualiser</a></header>
+      <form class="journal-preference" action="${pageURL}" method="post">
         <span>Exclusion de ce navigateur <strong>${excluded ? "activée" : "désactivée"}</strong></span>
         <button type="submit" name="preference" value="${excluded ? "include" : "exclude"}">${excluded ? "Réinclure ce navigateur" : "Exclure ce navigateur"}</button>
       </form>
-      <p>Les ${visitLimit} dernières ouvertures du portfolio hors États-Unis. Heures de Paris.</p>
-      ${visits.length ? `<div class="journal-scroll" role="region" aria-label="Dernières ouvertures" tabindex="0"><table>
+      <nav class="journal-pagination" aria-label="Navigation par mois">
+        ${previous ? `<a href="${monthURL(previous)}" rel="prev">← Mois précédent</a>` : '<button type="button" disabled>← Mois précédent</button>'}
+        <form class="journal-month" action="/admin/visites" method="get">
+          <label for="visit-month">Mois</label>
+          <select id="visit-month" name="month">${options}</select>
+          <button type="submit">Afficher</button>
+        </form>
+        ${next ? `<a href="${monthURL(next)}" rel="next">Mois suivant →</a>` : '<button type="button" disabled>Mois suivant →</button>'}
+      </nav>
+      <p><strong>${visits.length} visite${visits.length === 1 ? "" : "s"}</strong> en ${monthLabel(month)}. Hors États-Unis. Heures de Paris.</p>
+      ${visits.length ? `<div class="journal-scroll" role="region" aria-label="Visites de ${monthLabel(month)}" tabindex="0"><table>
         <thead><tr><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Pays estimé</th><th scope="col">Provenance</th></tr></thead>
-        <tbody>${rows}</tbody></table></div>` : '<p class="journal-empty">Aucune visite enregistrée pour le moment.</p>'}
+        <tbody>${rows}</tbody></table></div>` : '<p class="journal-empty">Aucune visite enregistrée pour ce mois.</p>'}
     </main>
   </body>
 </html>`;
@@ -71,19 +96,23 @@ export default async function visitAdmin(request, context) {
   if (!authorized(request.headers.get("authorization"), password)) {
     return reply("Connexion requise.", 401, { "WWW-Authenticate": 'Basic realm="Visites du portfolio", charset="UTF-8"' });
   }
+  const requestedMonth = new URL(request.url).searchParams.get("month");
   if (request.method === "POST") {
     if (request.headers.get("origin") !== new URL(request.url).origin) return reply("Origine non autorisée.", 403);
     const preference = new URLSearchParams(await request.text()).get("preference");
     if (preference !== "include" && preference !== "exclude") return reply("Préférence inconnue.", 400);
     const value = preference === "exclude" ? "1; Max-Age=31536000" : "; Max-Age=0";
     return reply(null, 303, {
-      Location: "/admin/visites",
+      Location: isVisitMonth(requestedMonth) ? monthURL(requestedMonth) : "/admin/visites",
       "Set-Cookie": `${exclusionCookie}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax`,
     });
   }
   try {
-    const visits = await readVisits(openVisitStore(context));
-    return reply(renderJournal(visits ?? [], isBrowserExcluded(request)), 200, { "Content-Type": "text/html; charset=utf-8" });
+    const store = openVisitStore(context);
+    const months = await listVisitMonths(store);
+    const month = isVisitMonth(requestedMonth) && months.includes(requestedMonth) ? requestedMonth : getVisitMonth();
+    const visits = await readVisits(store, month);
+    return reply(renderJournal(visits, isBrowserExcluded(request), month, months), 200, { "Content-Type": "text/html; charset=utf-8" });
   } catch {
     return reply("Le journal est temporairement indisponible. Réessayez dans un instant.", 503);
   }

@@ -21,7 +21,7 @@
   text-transform: none;
 }
 
-.journal a, .journal button {
+.journal a, .journal button, .journal select {
   padding: 0.7rem 1rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
@@ -31,7 +31,8 @@
   cursor: pointer;
 }
 
-.journal :is(a, button):is(:hover, :focus-visible) { background: var(--mint); }
+.journal :is(a, button, select):is(:hover, :focus-visible):not(:disabled) { background: var(--mint); }
+.journal button:disabled { opacity: 0.45; cursor: default; }
 .journal p { color: var(--ink-soft); line-height: 1.5; }
 
 .journal-preference {
@@ -40,6 +41,31 @@
   align-items: center;
   gap: 0.75rem 1.25rem;
   margin: 1.5rem 0;
+}
+
+.journal-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.journal-month {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.journal-month select { max-width: 100%; }
+
+@media (max-width: 56rem) {
+  .journal-month { order: -1; flex-basis: 100%; }
+  .journal-pagination > :is(a, button) { flex: 1; text-align: center; }
 }
 
 .journal-scroll, .journal-empty {
