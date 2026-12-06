@@ -6,6 +6,8 @@ Dans les variables d’environnement du projet Netlify, saisir `VISITS_ADMIN_PAS
 
 Le journal privé présente les 100 dernières ouvertures de l’accueil, dans l’ordre chronologique inverse. Chaque ligne indique la date et l’heure à la minute (heure de Paris), le pays estimé et la provenance générale. Un rechargement compte comme une nouvelle ouverture. La collecte commence au déploiement.
 
+Les visites géolocalisées aux États-Unis sont exclues de l’enregistrement. Les anciennes entrées de ce pays sont masquées dès la lecture et retirées du stockage lors de la prochaine visite conservée. Les visites des autres pays et celles dont le pays est inconnu restent visibles.
+
 Pour ignorer ses propres visites, ouvrir `/admin/visites` sur le domaine utilisé pour consulter le portfolio et cliquer sur **Exclure ce navigateur**. Le réglage s’applique aux prochaines ouvertures depuis ce profil de navigateur et peut être annulé avec **Réinclure ce navigateur**. Un cookie de préférence garde ce choix pendant un an, sauf effacement des cookies. Répéter l’opération pour chaque navigateur ou profil utilisé.
 
 La mesure se fait côté serveur dans une Netlify Edge Function. Le journal ne contient ni nom, ni IP, ni identifiant visiteur, ni URL de provenance complète. Aucun cookie de suivi n’est déposé. Les requêtes de préchargement, les robots reconnus et les requêtes portant le signal Do Not Track ou Global Privacy Control sont ignorés.

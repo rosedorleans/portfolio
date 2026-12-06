@@ -1,4 +1,4 @@
-import { isBrowserExcluded, openVisitStore, recordVisit } from "../../lib/visit-journal.mjs";
+import { isBrowserExcluded, isCountryExcluded, openVisitStore, recordVisit } from "../../lib/visit-journal.mjs";
 
 const referrerDomains = {
   LinkedIn: ["linkedin.com", "lnkd.in"],
@@ -36,6 +36,7 @@ export default async function handleVisit(request, context) {
       headers.get("dnt") === "1" || headers.get("sec-gpc") === "1") return response;
 
   const code = context.geo?.country?.code;
+  if (isCountryExcluded(code)) return response;
   const visit = {
     minute: Math.floor(Date.now() / 60000),
     country: /^[A-Z]{2}$/.test(code ?? "") ? code : null,

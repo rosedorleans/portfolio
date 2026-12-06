@@ -48,6 +48,12 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.equal(await handleVisit(new Request(publicURL, { headers }), context), page);
   }
   assert.equal(pendingWrites.length, 0);
+  await t.test("US page openings are served without recording a visit", async () => {
+    const usContext = { ...context, geo: { country: { code: "US" } } };
+    assert.equal(await handleVisit(new Request(publicURL), usContext), page);
+    assert.equal(pendingWrites.length, 0);
+    assert.deepEqual(await readVisits(openVisitStore(context)), []);
+  });
   for (const referer of ["https://www.linkedin.com/in/personne", "https://personne.example/profil?nom=prive"]) {
     const request = new Request(publicURL, { headers: { referer, cookie: "test=prive", "sec-fetch-dest": "document" } });
     assert.equal(await handleVisit(request, context), page);
@@ -101,6 +107,31 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.equal(enabled.status, 303);
     assert.ok(enabled.headers.get("set-cookie").startsWith(cookie.split("=")[0] + "=; Max-Age=0;"));
   });
+  await t.test("legacy US entries are hidden and cleared on the next retained visit", async () => {
+    const store = openVisitStore(context);
+    const retained = await readVisits(store);
+    const usVisit = { minute: Math.floor(Date.now() / 60000), country: "US", source: "Excluded US source" };
+    await store.setJSON("recent", [usVisit]);
+    assert.deepEqual(await readVisits(store), []);
+    assert.match(await (await visitAdmin(adminRequest(), context)).text(), /Aucune visite/);
+
+    await store.setJSON("recent", [usVisit, ...retained]);
+    assert.deepEqual(await readVisits(store), retained);
+    const filteredHTML = await (await visitAdmin(adminRequest(), context)).text();
+    assert.match(filteredHTML, /France/);
+    assert.doesNotMatch(filteredHTML, /Excluded US source|<td>États-Unis<\/td>/);
+
+    await recordVisit(store, usVisit);
+    assert.deepEqual(await store.get("recent", { type: "json" }), [usVisit, ...retained]);
+    assert.equal(await handleVisit(new Request(publicURL), { ...context, geo: undefined }), page);
+    await pendingWrites.pop();
+    const stored = await store.get("recent", { type: "json" });
+    assert.equal(stored.length, retained.length + 1);
+    assert.ok(stored.every(({ country }) => country !== "US"));
+    assert.ok(stored.some(({ country }) => country === null));
+    assert.ok(retained.every((entry) => stored.some((visit) => JSON.stringify(visit) === JSON.stringify(entry))));
+    assert.match(await (await visitAdmin(adminRequest(), context)).text(), /Inconnu/);
+  });
   const preview = await visitAdmin(adminRequest(), { deploy: { context: "deploy-preview" } });
   assert.equal(preview.status, 200);
   assert.match(await preview.text(), /Aucune visite/);
@@ -109,6 +140,7 @@ test("a page opening reaches only the authenticated journal, with three anonymou
 test("a conflicting write is retried and the journal keeps only the latest openings", async () => {
   let etag = 1;
   let data = Array.from({ length: visitLimit }, (_, minute) => ({ minute, source: "Portfolio", country: null }));
+  data.push({ minute: 9999, source: "Portfolio", country: "US" });
   const store = {
     async getWithMetadata() { return { data, etag: String(etag) }; },
     async setJSON(key, next, condition) {

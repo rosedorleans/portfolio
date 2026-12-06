@@ -55,7 +55,7 @@ function renderJournal(visits, excluded) {
         <span>Exclusion de ce navigateur <strong>${excluded ? "activée" : "désactivée"}</strong></span>
         <button type="submit" name="preference" value="${excluded ? "include" : "exclude"}">${excluded ? "Réinclure ce navigateur" : "Exclure ce navigateur"}</button>
       </form>
-      <p>Les ${visitLimit} dernières ouvertures du portfolio. Heures de Paris.</p>
+      <p>Les ${visitLimit} dernières ouvertures du portfolio hors États-Unis. Heures de Paris.</p>
       ${visits.length ? `<div class="journal-scroll" role="region" aria-label="Dernières ouvertures" tabindex="0"><table>
         <thead><tr><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Pays estimé</th><th scope="col">Provenance</th></tr></thead>
         <tbody>${rows}</tbody></table></div>` : '<p class="journal-empty">Aucune visite enregistrée pour le moment.</p>'}
