@@ -80,7 +80,7 @@ function renderJournal(visits, excluded, month, months) {
         </form>
         ${next ? `<a href="${monthURL(next)}" rel="next">Mois suivant →</a>` : '<button type="button" disabled>Mois suivant →</button>'}
       </nav>
-      <p><strong>${visits.length} visite${visits.length === 1 ? "" : "s"}</strong> en ${monthLabel(month)}. Hors États-Unis. Heures de Paris.</p>
+      <p><strong>${visits.length} visite${visits.length === 1 ? "" : "s"}</strong> en ${monthLabel(month)}. Hors États-Unis et Singapour. Heures de Paris.</p>
       ${visits.length ? `<div class="journal-scroll" role="region" aria-label="Visites de ${monthLabel(month)}" tabindex="0"><table>
         <thead><tr><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Pays estimé</th><th scope="col">Provenance</th></tr></thead>
         <tbody>${rows}</tbody></table></div>` : '<p class="journal-empty">Aucune visite enregistrée pour ce mois.</p>'}

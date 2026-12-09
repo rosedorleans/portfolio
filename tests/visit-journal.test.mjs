@@ -48,11 +48,13 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.equal(await handleVisit(new Request(publicURL, { headers }), context), page);
   }
   assert.equal(pendingWrites.length, 0);
-  await t.test("US page openings are served without recording a visit", async () => {
-    const usContext = { ...context, geo: { country: { code: "US" } } };
-    assert.equal(await handleVisit(new Request(publicURL), usContext), page);
-    assert.equal(pendingWrites.length, 0);
-    assert.deepEqual(await readVisits(openVisitStore(context)), []);
+  await t.test("US and Singapore page openings are served without recording a visit", async () => {
+    for (const code of ["US", "SG"]) {
+      const excludedContext = { ...context, geo: { country: { code } } };
+      assert.equal(await handleVisit(new Request(publicURL), excludedContext), page);
+      assert.equal(pendingWrites.length, 0);
+      assert.deepEqual(await readVisits(openVisitStore(context)), []);
+    }
   });
   for (const referer of ["https://www.linkedin.com/in/personne", "https://personne.example/profil?nom=prive"]) {
     const request = new Request(publicURL, { headers: { referer, cookie: "test=prive", "sec-fetch-dest": "document" } });
@@ -107,13 +109,14 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.equal(enabled.status, 303);
     assert.ok(enabled.headers.get("set-cookie").startsWith(cookie.split("=")[0] + "=; Max-Age=0;"));
   });
-  await t.test("legacy visits remain in their month without duplicating or including US entries", async () => {
+  await t.test("legacy visits remain in their month without duplicating or including excluded countries", async () => {
     const store = openVisitStore(context);
     const minute = Date.parse("2020-01-15T12:00:00Z") / 60000;
     const usVisit = { minute: Date.parse("2019-12-15T12:00:00Z") / 60000, country: "US", source: "Excluded US source" };
+    const singaporeVisit = { minute, country: "SG", source: "Excluded Singapore source" };
     const frenchVisit = { minute, country: "FR", source: "Legacy visit" };
     const unknownVisit = { minute: minute + 1, country: null, source: "Legacy unknown" };
-    const legacy = [usVisit, unknownVisit, frenchVisit, frenchVisit];
+    const legacy = [usVisit, singaporeVisit, unknownVisit, frenchVisit, frenchVisit];
     await store.setJSON("recent", legacy);
     assert.deepEqual(await readVisits(store, "2020-01"), [unknownVisit, frenchVisit, frenchVisit]);
     assert.deepEqual(await readVisits(store, "2019-12"), []);
@@ -123,10 +126,12 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     assert.match(filteredHTML, /France/);
     assert.match(filteredHTML, /Inconnu/);
     assert.match(filteredHTML, /3 visites/);
-    assert.doesNotMatch(filteredHTML, /Excluded US source|<td>États-Unis<\/td>/);
+    assert.doesNotMatch(filteredHTML, /Excluded (US|Singapore) source|<td>(États-Unis|Singapour)<\/td>/);
 
     await recordVisit(store, usVisit);
     assert.equal(await store.get("months/2019-12", { type: "json" }), null);
+    await recordVisit(store, singaporeVisit);
+    assert.equal(await store.get("months/2020-01", { type: "json" }), null);
     const newVisit = { ...frenchVisit, minute: minute + 2 };
     await recordVisit(store, newVisit);
     assert.deepEqual(await readVisits(store, "2020-01"), [newVisit, unknownVisit, frenchVisit, frenchVisit]);
@@ -136,8 +141,23 @@ test("a page opening reaches only the authenticated journal, with three anonymou
     await pendingWrites.pop();
     const stored = await readVisits(store);
     assert.equal(stored.length, retained.length + 1);
-    assert.ok(stored.every(({ country }) => country !== "US"));
+    assert.ok(stored.every(({ country }) => country !== "US" && country !== "SG"));
     assert.ok(stored.some(({ country }) => country === null));
+  });
+  await t.test("existing Singapore visits disappear from monthly pages and their counts", async () => {
+    const store = openVisitStore(context);
+    const minute = Date.parse("2020-02-15T12:00:00Z") / 60000;
+    const singaporeVisit = { minute, country: "SG", source: "Excluded Singapore archive" };
+    const frenchVisit = { minute: minute + 1, country: "FR", source: "Monthly visit" };
+    await store.setJSON("months/2020-02", [frenchVisit, singaporeVisit]);
+    assert.deepEqual(await readVisits(store, "2020-02"), [frenchVisit]);
+    const filteredHTML = await (await visitAdmin(adminRequest("2020-02"), context)).text();
+    assert.match(filteredHTML, /1 visite<\/strong> en février 2020/);
+    assert.match(filteredHTML, /Monthly visit/);
+    assert.doesNotMatch(filteredHTML, /Excluded Singapore archive|<td>Singapour<\/td>/);
+    const newVisit = { minute: minute + 2, country: null, source: "Unknown country" };
+    await recordVisit(store, newVisit);
+    assert.deepEqual(await store.get("months/2020-02", { type: "json" }), [newVisit, frenchVisit]);
   });
   await t.test("monthly pages navigate Paris months and preserve selection on refresh and preferences", async () => {
     const store = openVisitStore(context);

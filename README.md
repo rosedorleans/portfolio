@@ -8,7 +8,7 @@ Le journal privé présente les ouvertures de l’accueil mois par mois, dans l�
 
 Les nouvelles visites sont conservées dans des archives mensuelles, sans la limite globale de 100 entrées. Le changement de mois suit le fuseau Europe/Paris. Les entrées encore présentes dans l’ancien journal restent consultables dans leur mois ; les visites déjà supprimées par l’ancienne limite ne peuvent pas être récupérées. Actualiser la page ou changer l’exclusion du navigateur conserve le mois consulté.
 
-Les visites géolocalisées aux États-Unis sont exclues de l’enregistrement. Les anciennes entrées de ce pays sont masquées dès la lecture. Les visites des autres pays et celles dont le pays est inconnu restent visibles.
+Les visites géolocalisées aux États-Unis et à Singapour sont exclues de l’enregistrement. Les anciennes entrées de ces pays sont masquées dès la lecture. Les visites des autres pays et celles dont le pays est inconnu restent visibles.
 
 Pour ignorer ses propres visites, ouvrir `/admin/visites` sur le domaine utilisé pour consulter le portfolio et cliquer sur **Exclure ce navigateur**. Le réglage s’applique aux prochaines ouvertures depuis ce profil de navigateur et peut être annulé avec **Réinclure ce navigateur**. Un cookie de préférence garde ce choix pendant un an, sauf effacement des cookies. Répéter l’opération pour chaque navigateur ou profil utilisé.
 
